@@ -1,0 +1,75 @@
+# Python
+**pycache**/
+*.py[cod]
+*$py.class
+
+# Virtualenv
+venv/
+.env/
+.env.*
+
+# Logs
+*.log
+logs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+
+# Docker
+*.pid
+*.seed
+
+# Dados (ETL)
+data/raw/
+data/processed/
+data/curated/
+
+# (mantém estrutura das pastas)
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/curated/.gitkeep
+
+# Arquivos temporários
+tmp/
+temp/
+*.tmp
+
+# Parquet / CSV / JSON gerados
+*.parquet
+*.csv
+*.json
+
+# (exceto exemplos/documentação)
+!docs/**/*.json
+!docs/**/*.csv
+
+# Jupyter (se usar)
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Build / cache
+dist/
+build/
+*.egg-info/
+
+# Coverage / testes
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Docker volumes locais (caso existam)
+pgdata/

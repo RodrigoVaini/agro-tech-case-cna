@@ -1,0 +1,66 @@
+services:
+  db:
+    image: postgres:16
+    container_name: agro_postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./app/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agro_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - ./data:/data
+    working_dir: /app
+    command: tail -f /dev/null
+    ipc: host
+    init: true
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agro_streamlit
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PYTHONPATH=/app
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - ./data:/data
+    working_dir: /app
+    command: streamlit run app/streamlit_app/main.py --server.address=0.0.0.0 --server.port=8501
+    ports:
+      - "8501:8501"
+    ipc: host
+    init: true
+
+volumes:
+  postgres_data:

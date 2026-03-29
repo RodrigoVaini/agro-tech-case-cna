@@ -1,0 +1,13 @@
+pandas
+sqlalchemy
+psycopg2-binary
+python-dotenv
+pyarrow
+requests
+beautifulsoup4
+lxml
+html5lib
+pytest
+streamlit
+playwright
+plotly
